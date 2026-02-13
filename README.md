@@ -1,138 +1,62 @@
-# \# 🏠 House Price Prediction \& Exploratory Data Analysis
+# Exploratory Data Analysis: House Price Prediction
 
-# 
+### Spring 2026 Internship Project | IDEAS-ISI Foundation
 
-# \### Spring 2026 Internship Project | IDEAS Foundation
+This repository contains the coursework and project file for the **IDEAS (Institute of Data Engineering, Analytics and Science) Foundation** Spring Internship Program. The primary focus of this project is to perform Exploratory Data Analysis (EDA) and build a Linear Regression model to predict house prices based on various property features.
 
-# 
+## 📄 Project Overview
 
-# Welcome to my project repo! This notebook focuses on the end-to-end process of understanding a housing dataset—from the messy first look to training a machine learning model that can actually predict prices.
+The goal of this analysis is to understand the factors influencing housing prices and to develop a predictive model. The project follows a structured data science workflow, from data ingestion to model evaluation.
 
-# 
+**Key Objectives:**
+* Clean and preprocess raw housing data.
+* Analyze relationships between features (e.g., number of bedrooms, waterfront views) and price.
+* Select statistically significant features using correlation analysis.
+* Train and test a Linear Regression model.
 
-# I built this as part of the \*\*IDEAS - Institute of Data Engineering, Analytics and Science Foundation\*\* Spring Internship Program.
+## 📊 Dataset
 
-# 
+The analysis uses the `House_Price_India.csv` dataset.
+* **Target Variable:** `Price`
+* **Key Features:** Number of bedrooms, Number of bathrooms, Living area, Lot area, Waterfront presence, Condition of the house, etc.
+* **Data Cleaning:** Irrelevant columns such as `Date`, `Postal Code`, and `Longitude`/`Latitude` were removed to focus on structural attributes.
 
-# ---
+## ⚙️ Methodology
 
-# 
+The project is implemented in a Jupyter Notebook (`05-Exploratory_data_analysis_with_sales_data_Spring_2026.ipynb`) using Python.
 
-# \## 🧐 What's this all about?
+### 1. Data Preprocessing
+* Handled missing values and checked for duplicate records.
+* Performed data type validation.
+* Dropped non-essential columns to reduce noise.
 
-# 
+### 2. Exploratory Data Analysis (EDA)
+* **Descriptive Statistics:** Generated summary statistics (mean, median, std dev) for all numerical columns.
+* **Group Analysis:** Investigated the impact of specific features (e.g., Waterfront view) on the average price.
+* **Feature Selection:** Calculated the **Correlation Matrix** to identify independent variables with a correlation coefficient `> 0.5` with the target variable.
 
-# The goal of this project was to take raw housing data (`House Price India.csv`) and answer the age-old question: \*\*"What actually drives the price of a home?"\*\*
+### 3. Machine Learning Model
+* **Model:** Linear Regression (Scikit-Learn).
+* **Training/Test Split:** 70% Training / 30% Testing.
+* **Evaluation Metric:** R-squared ($R^2$) Score.
 
-# 
+## 📈 Results
 
-# Is it the number of bedrooms? The view? The specific grade of the construction? I used Python to clean the data, visualize the relationships, and eventually build a Linear Regression model to test my hypothesis.
+* The model successfully identified key drivers of house prices, with features like Living Area and Grade showing strong correlations.
+* **Model Performance:** The Linear Regression model achieved an $R^2$ score of approximately **0.56** on the test set, indicating that the model explains roughly 56% of the variance in house prices.
 
-# 
+## 🛠️ Dependencies
 
-# \## 🛠️ Tech Stack
+To run this notebook locally, ensure you have the following Python libraries installed:
 
-# 
+`pip install pandas numpy scikit-learn`
 
-# \* \*\*Python\*\* (The core language)
+## 🚀 How to Run
+Clone the repository:
 
-# \* \*\*Pandas\*\* (For slicing and dicing the data)
+`git clone https://github.com/arijitdas123student/IDEAS-ISI-Spring-Internship-2026.git`
+* Navigate to the project directory.
 
-# \* \*\*NumPy\*\* (For the heavy math lifting)
+* Ensure the dataset House Price India.csv is located in a data/ folder relative to the notebook.
 
-# \* \*\*Scikit-Learn\*\* (For building the machine learning model)
-
-# 
-
-# \## 📂 The Workflow
-
-# 
-
-# Here is a breakdown of how I tackled the problem in the notebook:
-
-# 
-
-# \### 1. Data Cleaning \& Inspection
-
-# Real-world data is rarely clean. I started by loading the dataset and checking for:
-
-# \* \*\*Missing values\*\* (Nulls) and duplicate rows.
-
-# \* \*\*Useless columns:\*\* I dropped metadata like `Date`, `Postal Code`, and `Longitude`/`Latitude` since I wanted to focus on the physical attributes of the house first.
-
-# 
-
-# \### 2. Exploratory Data Analysis (EDA)
-
-# Before modeling, I needed to understand the data. I asked questions like:
-
-# \* \*Does having a waterfront view significantly change the price?\* (Spoiler: Yes, it does.)
-
-# \* \*How does the number of bedrooms correlate with value?\*
-
-# \* I also calculated the \*\*correlation matrix\*\* to find which features had the strongest relationship with Price. I only kept features with a correlation score `> 0.5` to avoid feeding noise to the model.
-
-# 
-
-# \### 3. Machine Learning
-
-# I used a \*\*Linear Regression\*\* model for this task.
-
-# \* \*\*Features (X):\*\* I used the highly correlated features identified during EDA.
-
-# \* \*\*Target (y):\*\* The House Price.
-
-# \* \*\*Split:\*\* 70% of the data was used to teach the model, and 30% was used to test it.
-
-# 
-
-# \## 📊 Results
-
-# 
-
-# After training the model, I evaluated it using the \*\*R-squared score\*\*.
-
-# \* \*\*Current Score:\*\* `~0.56`
-
-# \* \*\*Takeaway:\*\* The model explains about 56% of the variance in house prices. While it's a solid start for a simple linear model, it suggests that house prices are complex and might benefit from more advanced models (like Random Forest) or more feature engineering in the future.
-
-# 
-
-# \## 🚀 How to Run This
-
-# 
-
-# If you want to play around with the code yourself:
-
-# 
-
-# 1\.  \*\*Clone the repo:\*\*
-
-#     ```bash
-
-#     git clone \[https://github.com/arijitdas123student/IDEAS-ISI-Spring-Internship-2026.git](https://github.com/arijitdas123student/IDEAS-ISI-Spring-Internship-2026.git)
-
-#     ```
-
-# 2\.  \*\*Install the requirements:\*\*
-
-#     ```bash
-
-#     pip install pandas numpy scikit-learn
-
-#     ```
-
-# 3\.  \*\*Run the Notebook:\*\*
-
-#     Open `05-Exploratory\\\_data\\\_analysis.ipynb` in Jupyter Notebook or Google Colab.
-
-#     \*(Note: Ensure the dataset is in a folder named `data/` or update the path in the first cell!)\*
-
-# 
-
-# ---
-
-# 
-
-# \*Thanks for checking out my work! Feel free to open an issue if you spot a bug or have a suggestion on how to improve the model accuracy.\* 🚀
-
+* Open the .ipynb file in Jupyter Notebook or Google Colab and execute the cells sequentially.
